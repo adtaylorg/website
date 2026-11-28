@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Anthony Taylor, Assistant Professor of Philosophy at Syracuse University.">
+<title>Anthony Taylor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one 900px column. Header row (portrait, name, links); then a narrow bio column beside the
+   research column, as on aidanpenn.com. Paper entries are quiet text blocks; the two links under each
+   title (published / PDF) are the page's main job. */
+:root {
+  --bg: #fbfbf9;
+  --fg: #1b1d22;
+  --muted: #5d6068;
+  --rule: #dcdcd6;
+  --link: #1f3a8a;
+  --surface: #f1f1ec;
+  --serif: "Source Serif 4", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17181b; --fg: #e7e6e1; --muted: #a2a39f; --rule: #34363b; --link: #9db4ff; --surface: #222428;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17181b; --fg: #e7e6e1; --muted: #a2a39f; --rule: #34363b; --link: #9db4ff; --surface: #222428;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 17px/1.6 var(--serif);
+  margin: 0;
+  padding-block: 56px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  transition: background-color .2s, color .2s;
+}
+a { color: var(--link); text-decoration: underline 1px dotted; text-underline-offset: 3px; }
+a:hover { text-decoration-style: solid; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 48px; }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.who { display: flex; align-items: center; gap: 26px; min-width: 0; }
+.portrait {
+  width: 200px; height: 200px; border-radius: 14px; flex-shrink: 0;
+  background: var(--surface);
+  object-fit: cover; display: block;
+}
+h1 { margin: 0; font: 600 30px/1.2 var(--serif); letter-spacing: -.005em; }
+.role { margin: 4px 0 0; color: var(--muted); font-size: 16px; }
+.links { margin: 12px 0 0; font: 400 14px/1.5 var(--sans); color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 0; }
+.links > * + *::before { content: "·"; margin: 0 9px; color: var(--muted); font-weight: 500; }
+.email { color: var(--fg); user-select: all; }
+/* Minimal switch: a 40x20 outlined pill with a dot that slides right in dark mode */
+.theme {
+  position: relative; width: 40px; height: 20px; flex-shrink: 0; padding: 0; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--fg); border-radius: 999px;
+}
+.theme::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--fg); transition: transform .2s ease;
+}
+.theme[aria-checked="true"]::before { transform: translateX(20px); }
+
+/* Body columns */
+.cols { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; align-items: start; }
+.bio { font-size: 16px; color: var(--fg); display: grid; gap: 14px; }
+.bio p { margin: 0; }
+.bio .small { color: var(--muted); font-size: 15px; }
+
+h2 {
+  margin: 0 0 16px; font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.research { display: grid; gap: 44px; min-width: 0; }
+
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.title { font-weight: 600; font-size: 18px; line-height: 1.35; text-wrap: balance; }
+.title a { color: var(--fg); text-decoration: none; }
+.title a:hover { text-decoration: underline 1px solid; text-underline-offset: 3px; }
+.cite { margin-top: 2px; color: var(--muted); font-size: 15.5px; }
+.cite em { color: var(--fg); }
+.coauthor { white-space: nowrap; }
+.acts { margin-top: 7px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font: 400 13.5px/1.4 var(--sans); }
+.acts a { white-space: nowrap; }
+.tag { font: 500 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--rule); border-radius: 3px; padding: 4px 6px; }
+
+details { margin-top: 6px; }
+summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  font: 400 13.5px/1.4 var(--sans); color: var(--muted); }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "›"; display: inline-block; transition: transform .15s; font-size: 15px; }
+details[open] summary::before { transform: rotate(90deg); }
+summary:hover { color: var(--fg); }
+.abstract { margin: 8px 0 0; padding-left: 14px; border-left: 1px solid var(--rule); font-size: 15.5px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
+.response { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
+
+.book .title { font-size: 19px; }
+.teach { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.teach li { display: grid; grid-template-columns: 7.5em minmax(0,1fr); gap: 12px; font-size: 16px; }
+.teach .term { font: 400 13.5px/1.9 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+footer { color: var(--muted); font: 400 12.5px/1.5 var(--sans); border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 760px) {
+  body { padding-block: 32px 48px; font-size: 16.5px; }
+  .wrap { gap: 32px; }
+  .cols { grid-template-columns: 1fr; gap: 36px; }
+  .portrait { width: 144px; height: 144px; border-radius: 12px; }
+  .who { flex-direction: column; align-items: flex-start; gap: 18px; }
+  h1 { font-size: 26px; }
+  .top { align-items: flex-start; }
+  .links { display: grid; grid-template-columns: auto auto auto; justify-content: start; gap: 6px 0; }
+  .links .email { grid-column: 1 / -1; }
+  .links .email::before { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="who">
+      <img class="portrait" src="portrait.jpg" alt="Photo of Anthony Taylor" width="200" height="200">
+      <div>
+        <h1>Anthony Taylor</h1>
+        <p class="links">
+          <a href="taylor-cv.pdf">CV</a>
+          <a href="https://philpeople.org/profiles/anthony-taylor">PhilPeople</a>
+          <a href="https://scholar.google.com/citations?user=qwPYhisAAAAJ&amp;hl=en">Google Scholar</a>
+          <span class="email">ataylo76@syr.edu</span>
+        </p>
+      </div>
+    </div>
+    <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+  </header>
+
+  <div class="cols">
+    <aside class="bio">
+      <p>I am an Assistant Professor of Philosophy at Syracuse University, working in moral, political, and legal philosophy. Much of my work to date has focused on political liberalism and public reason. I also work on authority, normative powers, and territorial rights.</p>
+      <p>I was previously at the University of Fribourg and Nuffield College, Oxford, where I completed my D.Phil.</p>
+    </aside>
+
+    <main class="research">
+      <section>
+        <h2>Papers</h2>
+        <ol class="entries">
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.1215/00318108-12678463">The Limits of Reasonable Disagreement</a></div>
+            <div class="cite"><em>The Philosophical Review</em> 135 (2026): 417–452.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.1215/00318108-12678463">Published version</a>
+              <a href="papers/taylor-limits-of-reasonable-disagreement.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">Political liberals hold that the exercise of political power must be made acceptable to all reasonable citizens. This view is widely thought to be vulnerable to a powerful objection: there is too little that would be acceptable to all reasonable citizens for political liberalism to provide a plausible basis for legitimate state action. I offer a new response to this challenge, which proceeds in two steps. First, I develop a distinctive interpretation of the reasonable acceptability test, which is based on the moral ideal that every citizen should be able to find her social position acceptable. Second, I use this interpretation to show that there are liberal principles of political morality that no citizen can reasonably reject.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="papers/billingham-taylor-overlapping-consensus.pdf">Rawls, Overlapping Consensus, and Stability for the Right Reasons</a></div>
+            <div class="cite"><span class="coauthor">With Paul Billingham.</span> <em>The Oxford Handbook on the Philosophy of John Rawls</em>, ed. Christie Hartley, Blain Neufeld, and Lori Watson (Oxford University Press, forthcoming).</div>
+            <div class="acts">
+              <span class="tag">Forthcoming</span>
+              <a href="papers/billingham-taylor-overlapping-consensus.pdf">Final draft (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">This chapter examines Rawls’s idea of “stability for the right reasons,” which plays a central role in his argument for a political liberalism. It explicates this account of stability, which is secured by an overlapping consensus on a family of liberal conceptions of justice. An overlapping consensus is in place when the citizens of a well-ordered society each develop a sense of justice informed by a liberal conception of justice, and fit this conception into their broader comprehensive doctrine. The chapter examines Rawls’s hypothesis that a political liberalism could be the focus of an overlapping consensus, and various questions and challenges that this hypothesis raises. Finally, the chapter considers whether stability for the right reasons deserves the crucial importance that Rawls assigns to it.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.1093/oso/9780198909460.003.0004">Territorial Jurisdiction: A Functionalist Account</a></div>
+            <div class="cite"><em>Oxford Studies in Political Philosophy</em>, vol. 10, ed. David Sobel and Steven Wall (Oxford University Press, 2024): 86–108.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.1093/oso/9780198909460.003.0004">Published version</a>
+              <a href="papers/taylor-territorial-jurisdiction.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">Functionalists hold that the territorial rights of states are grounded solely in their successful performance of their morally mandated functions. This chapter defends a distinctive functionalist view of the right of territorial jurisdiction. It develops this view over the course of considering a variety of objections to functionalism that arise from reflection on cases of non-violent and otherwise rights-respecting annexation. Functionalism’s critics argue that it is committed to counterintuitive implications in these cases, as it is unable to explain why the usurper states do not gain rights over the territory they take over. Against these critics, the chapter argues that functionalism can in fact deliver intuitively plausible verdicts regarding: (a) the territorial rights of unsuccessful states; (b) the morality of military occupation; and (c) the appropriate response to past territorial injustices.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://philarchive.org/rec/BILCCF">Can Civic Friendship Ground Public Reason?</a></div>
+            <div class="cite"><span class="coauthor">With Paul Billingham.</span> <em>The Philosophical Quarterly</em> 74 (2024): 24–45.</div>
+            <div class="acts">
+              <a href="https://philarchive.org/rec/BILCCF">Published version</a>
+              <span class="tag">Open access</span>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">Public reason views hold that the exercise of political power must be acceptable to all reasonable citizens. A growing number of philosophers argue that this reasonable acceptability principle (RAP) can be justified by appealing to the value of civic friendship. They claim that a valuable form of political community can only be achieved among the citizens of pluralistic societies if they refrain from appealing to controversial ideals and values when justifying the exercise of political power to one another. This paper argues against such accounts. In order to justify RAP, one must explain and defend a conception of reasonableness. Civic friendship is unfit to perform this task, rendering it unable to ground public reason alone. Meanwhile, pluralist views that combine civic friendship with other considerations in order to specify RAP either fail or make civic friendship a spare wheel in the argument for public reason.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.4324/9780429290411-11">Rawls’s Conception of Autonomy</a></div>
+            <div class="cite"><em>The Routledge Handbook of Autonomy</em>, ed. Ben Colburn (Routledge, 2023): 96–109.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.4324/9780429290411-11">Published version</a>
+              <a href="papers/taylor-rawls-autonomy.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">This chapter sets out John Rawls’s conception of autonomy and considers the role that it plays in his thought across <em>A Theory of Justice</em> and <em>Political Liberalism</em>. I suggest that one distinctive but overlooked feature of this conception is that it takes seriously the threat to autonomy that arises from the ways in which individuals are shaped by their social and political institutions. After setting out this conception of autonomy and tracing its connections to wider discussions of autonomy, I argue for two main conclusions. First, that despite appearances to the contrary, Rawls’s autonomy-based commitments are broadly speaking consistent across his two main works. Second, that these autonomy-based commitments are not in fact disbarred from playing a grounding role in <em>Political Liberalism</em>. On the contrary, I suggest that Rawls’s conception of autonomy motivates his aim of finding principles of justice that can be stable, and that this in turn illuminates his later commitment to a political liberalism.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.1177/1474885120925381">A Framework for Analyzing Public Reason Theories</a></div>
+            <div class="cite"><span class="coauthor">With Paul Billingham.</span> <em>European Journal of Political Theory</em> 21 (2022): 671–691.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.1177/1474885120925381">Published version</a>
+              <a href="papers/billingham-taylor-framework.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">Proponents of public reason views hold that the exercise of political power ought to be acceptable to all reasonable citizens. This article elucidates the common structure shared by all public reason views, first by identifying a set of questions that all such views must answer and, second, by showing that the answers to these questions stand in a particular relationship to each other. In particular, we show that what we call the ‘rationale question’ is fundamental. This fact, and the common structure more generally, are often overlooked or distorted within the literature. As a result, we argue, several prominent argumentative moves made by both critics and defenders of public reason are unsuccessful. Our overall conclusion is that discussions of public reason views would be more fruitful if they made consistent use of the common structure we identify.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://philarchive.org/rec/TAYSAA-8">Stability, Autonomy, and the Foundations of Political Liberalism</a></div>
+            <div class="cite"><em>Law and Philosophy</em> 41 (2022): 555–582.</div>
+            <div class="acts">
+              <a href="https://philarchive.org/rec/TAYSAA-8">Published version</a>
+              <span class="tag">Open access</span>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">An attractive form of social stability is realized when the members of a well-ordered society give that society’s organizing principles their free and reflective endorsement. However, many political philosophers are skeptical that there is any requirement to show that their principles would engender this kind of stability. This skepticism is at the root of a number of objections to political liberalism, since arguments for political liberalism often appeal to its ability to be stable in this way. The aim of this paper is to address skepticism about the stability condition by putting forward a novel defense of it. My defense builds on the claim that stable principles are necessary to secure the full autonomy of those who live under them.</p>
+            </details>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.1093/ajj/auy008">Liberal Perfectionism, Moral Integrity, and Self-Respect</a></div>
+            <div class="cite"><span class="coauthor">With Paul Billingham.</span> <em>The American Journal of Jurisprudence</em> 63 (2018): 63–79.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.1093/ajj/auy008">Published version</a>
+              <a href="papers/billingham-taylor-liberal-perfectionism.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">This paper presents a dilemma for Matthew Kramer’s view, as defended in his <em>Liberalism with Excellence</em>. A central aim of that book is to critique existing liberal perfectionist theories, which he labels ‘edificatory’, and to defend a different such theory, which he calls ‘aspirational’. Edificatory perfectionism holds that governments ought to promote citizens’ well-being directly by inducing them to live lives that are more wholesome, cultivated, or autonomous. Aspirational perfectionism, meanwhile, holds that governments ought to promote the conditions under which every citizen can be warranted in harbouring a strong sense of self-respect, by promoting the occurrence of outstanding achievements within society. We first argue that Kramer’s two central arguments against edificatory perfectionism, which appeal to the value of freedom and to moral integrity, fail to establish the impermissibility of edificatory policies. His critique could be salvaged by holding that the ambit of legitimate government activity is limited to the provision and distribution of primary goods. However, we argue, second, that Kramer’s own aspirational perfectionism also runs afoul of this restriction, because his conception of warranted self-respect is not a primary good. Kramer is thus faced with a choice between upholding his objections to edificatory perfectionism and maintaining the coherence of his aspirational perfectionism.</p>
+            </details>
+            <p class="response">Reply: Matthew Kramer, <a href="https://academic.oup.com/ajj/article/63/1/133/5034829">“Replies”</a>, <em>AJJ</em> 63 (2018): 145–151.</p>
+          </li>
+
+          <li>
+            <div class="title"><a href="https://doi.org/10.1177/1470594X17695070">Public Justification and the Reactive Attitudes</a></div>
+            <div class="cite"><em>Politics, Philosophy &amp; Economics</em> 17 (2018): 97–113.</div>
+            <div class="acts">
+              <a href="https://doi.org/10.1177/1470594X17695070">Published version</a>
+              <a href="papers/taylor-public-justification.pdf">Accepted manuscript (PDF)</a>
+            </div>
+            <details><summary>Abstract</summary>
+              <p class="abstract">A distinctive position in contemporary political philosophy is occupied by those who defend the principle of public justification. This principle states that the moral or political rules that govern our common life must be in some sense justifiable to all reasonable citizens. In this article, I evaluate Gerald Gaus’s defence of this principle, which holds that it is presupposed by our moral reactive attitudes of resentment and indignation. He argues, echoing P.F. Strawson in ‘Freedom and Resentment’, that these attitudes are so deep a part of us that we are unable to rationally reject them. I examine and reject this defence of the principle. Considering the nature of our commitment to the moral reactive attitudes, I argue that those attitudes need not be grounded in a commitment to public justification. The availability of alternative grounds for these attitudes shows, contra Gaus, that we can rationally reject the principle of public justification while maintaining a wholehearted commitment to the reactive attitudes.</p>
+            </details>
+            <p class="response">Reply: Sylvie Bláhová, <a href="https://philpapers.org/rec/BLHRAM">“Reactive Attitudes, Moral Autonomy, and Rationalized Evil in Gerald Gaus’s Theory of Public Justification”</a>, <em>Moral Philosophy and Politics</em> 13 (2026): 25–40.</p>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme');
+  function current() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function label() { btn.setAttribute('aria-checked', current() === 'dark' ? 'true' : 'false'); }
+  try { var saved = localStorage.getItem('at-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('at-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
+</body>
+</html>
